@@ -96,7 +96,7 @@ export const experience: ExperienceItem[] = [
       "Integrated REST APIs with efficient state, error, and data handling",
       "Contributed to greenfield feature design, driving product enhancements and UX improvements",
     ],
-    stack: ["React", "TypeScript", "Redux Toolkit", "ECharts", "Three.js", "REST APIs"],
+    stack: ["React", "TypeScript", "JavaScript", "Redux Toolkit", "Tailwind", "ECharts", "Three.js", "Chart.js", "Framer Motion", "SCSS", "Vite", "REST APIs", "RBAC", "Jira", "Confluence", "GitLab", "GitHub", "SonarQube", "Bruno", "Figma", "Canva", "Claude", "ChatGPT", "Gemini", "Copilot", "Cursor", "Lovable"],
   },
   {
     company: "Stark Institutions",
@@ -138,7 +138,7 @@ export const experience: ExperienceItem[] = [
       "SEO content strategy powering inbound for 4 international clients",
       "Crafted product decks that closed pilot engagements",
     ],
-    stack: ["React", "TypeScript", "REST APIs", "SEO", "Figma", "Canva", "Word", "Excel", "PowerPoint"],
+    stack: ["React", "HTML", "JavaScript", "Bootstrap", "TypeScript", "REST APIs", "SEO", "Blogging Platforms", "Figma", "Canva", "Word", "Excel", "PowerPoint"],
   },
 ];
 
@@ -385,7 +385,7 @@ export const projects: Project[] = [
 
   },
   {
-    title: "Algostrive Software Solutions — Corporate Website",
+    title: "Algostrive Software Solutions",
     subtitle: "Production SAP consulting site for a Dubai-based enterprise",
     description:
       "A full-stack corporate website for Algostrive (SAP BTP, S/4HANA, cloud migration, AI). 15+ SEO-optimized routes across four service hubs and 11 industry verticals, a Supabase-backed inquiry system, and a dark premium theme with gold accents — built for enterprise trust.",

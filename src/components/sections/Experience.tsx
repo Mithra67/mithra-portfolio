@@ -1,20 +1,24 @@
 import { motion } from "framer-motion";
+import { useState } from "react";
 import { Reveal, SectionHeading } from "@/components/ui/Reveal";
+import { Button } from "@/components/ui/button";
 import { usePortfolioContent } from "@/lib/portfolio-content";
 import { Briefcase, Sparkles, Building2, Calendar } from "lucide-react";
 import { sortNewestFirst } from "@/lib/portfolio-order";
 import { skills } from "@/lib/data";
 import type { IconType } from "react-icons";
-import { SiNodedotjs } from "react-icons/si";
+import { SiHtml5, SiNodedotjs } from "react-icons/si";
 import { TbApi } from "react-icons/tb";
-import { LuSearch, LuCode } from "react-icons/lu";
+import { LuSearch, LuCode, LuNewspaper } from "react-icons/lu";
 
 const EXTRA_LOGOS: Record<string, { Icon: IconType; color: string }> = {
   node: { Icon: SiNodedotjs, color: "#5FA04E" },
   "node.js": { Icon: SiNodedotjs, color: "#5FA04E" },
   "rest apis": { Icon: TbApi, color: "#A855F7" },
   seo: { Icon: LuSearch, color: "#10B981" },
-  echarts: { Icon: skills.find((k) => k.name === "Apache ECharts")!.Icon, color: "#AA0201" },
+  html: { Icon: SiHtml5, color: "#E34F26" },
+  "blogging platforms": { Icon: LuNewspaper, color: "#8B5CF6" },
+  echarts: { Icon: skills.find((k) => k.name === "Apache ECharts")?.Icon ?? LuCode, color: "#AA0201" },
 };
 
 function logoFor(name: string) {
@@ -53,6 +57,11 @@ export function Experience() {
 function ExperienceEntry({ e, index }: { e: any; index: number }) {
   const accents = ["#06B6D4", "#A855F7", "#10B981", "#F59E0B"];
   const accent = accents[index % accents.length];
+  const [showAll, setShowAll] = useState(false);
+  const stack: string[] = e.stack ?? [];
+  const limit = 5;
+  const visibleStack = showAll ? stack : stack.slice(0, limit);
+  const hiddenCount = Math.max(0, stack.length - limit);
 
   return (
     <div className="relative grid grid-cols-1 gap-8 md:grid-cols-[1fr_1.5fr] md:gap-16">
@@ -150,7 +159,7 @@ function ExperienceEntry({ e, index }: { e: any; index: number }) {
                   Architected With
                 </div>
                 <div className="flex flex-wrap gap-x-2 gap-y-5">
-                  {e.stack.map((s: string) => {
+                  {visibleStack.map((s: string) => {
                     const { Icon, color } = logoFor(s);
                     const tint = color === "#FFFFFF" || color === "#E5E5E5" ? undefined : color;
                     return (
@@ -169,6 +178,24 @@ function ExperienceEntry({ e, index }: { e: any; index: number }) {
                       </div>
                     );
                   })}
+                  {hiddenCount > 0 && (
+                    <div className="group/more relative flex w-16 justify-center">
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="icon"
+                        onClick={() => setShowAll((value) => !value)}
+                        aria-expanded={showAll}
+                        aria-label={showAll ? "Show fewer tools" : `Show ${hiddenCount} more tools`}
+                        className="h-11 w-11 rounded-xl border-glass-border bg-card/60 text-xs font-bold text-muted-foreground hover:border-primary/40 hover:bg-primary/10 hover:text-primary"
+                      >
+                        {showAll ? "−" : `+${hiddenCount}`}
+                      </Button>
+                      <span className="pointer-events-none absolute top-full left-1/2 z-20 mt-1 -translate-x-1/2 translate-y-1 whitespace-nowrap text-center text-[10px] font-bold leading-tight text-foreground opacity-0 transition-all duration-300 group-hover/more:translate-y-0 group-hover/more:opacity-100 sm:text-[11px]">
+                        {showAll ? "Show less" : `Show ${hiddenCount} more`}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             )}

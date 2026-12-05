@@ -154,7 +154,7 @@ export function PortfolioProvider({ children }: { children: ReactNode }) {
     if (saveTimer.current) clearTimeout(saveTimer.current);
     saveTimer.current = setTimeout(() => {
       saveQueue.current = saveQueue.current.then(async () => {
-        const content = JSON.parse(JSON.stringify(updated)) as Json;
+        const content = JSON.parse(JSON.stringify(updated)) as NonNullable<Json>;
         const { error } = await supabase.from("portfolio_content").update({ content }).eq("id", "main");
         setSaveState(error ? "error" : "saved");
         if (error) console.error("Portfolio changes could not be saved", error);
