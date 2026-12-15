@@ -126,10 +126,12 @@ export function Hero() {
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
               </a>
               <a
-                href={`mailto:${profile.email}?subject=Resume%20request%20%E2%80%94%20Sangamithra%20D&body=Hi%20Mithra%2C%20could%20you%20share%20your%20latest%20resume%3F`}
+                href="https://drive.google.com/file/d/1GjzOu2BkdRc85wl1TLroRYGggO0nd9FQ/view?usp=sharing"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-full border border-glass-border bg-card/30 px-5 py-3 text-sm font-medium hover:bg-primary/10"
               >
-                <Download className="h-4 w-4 text-primary" /> Request Resume
+                <Download className="h-4 w-4 text-primary" /> Download Resume
               </a>
               <div className="flex items-center gap-2">
                 <IconLink href={profile.links.linkedin} label="LinkedIn">
